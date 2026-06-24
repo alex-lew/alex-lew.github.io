@@ -104,6 +104,22 @@ li p {
   border-top: solid 10px #333;
   background: rgba(180, 220, 240, 0.5);
   padding: 1em;
+  display: flex;
+  align-items: flex-start;
+  gap: 1.2em;
+}
+
+#intro .intro-text {
+  flex: 1;
+  min-width: 0;
+}
+
+#intro .intro-text h1 {
+  margin-top: 0.1em;
+}
+
+#intro .intro-text p:last-child {
+  margin-bottom: 0;
 }
 
 #intro h1 {
@@ -114,11 +130,30 @@ li p {
   margin-bottom: 1.2em;
 }
 
+#intro p.quick-links {
+  margin-top: 0;
+}
+
+#intro .quick-links a {
+  display: inline-block;
+  margin-right: 0.4em;
+  padding: 0.3em;
+  border-radius: 6px;
+  line-height: 0;
+}
+
+#intro .quick-links svg {
+  width: 1.3em;
+  height: 1.3em;
+  fill: currentColor;
+  display: block;
+}
+
 #intro img.face-circle {
-  margin: 1em 1em 0.3em 0;
-  float: left;
+  margin: 0.2em 0 0 0;
   border-radius: 50%;
   width: 7.1em;
+  flex-shrink: 0;
 }
 
 @media only screen and (max-width: 950px) {#homecontent {
@@ -191,6 +226,78 @@ li p {
 
 #homecontent ul.bullet-list li .talk-extra {
   font-size: 0.9em;
+}
+
+#homecontent .lab-logo {
+  display: block;
+  width: 4em;
+  height: 4em;
+  margin: 0.8em auto 0.5em auto;
+}
+
+#homecontent p.lab-intro {
+  margin-top: 0;
+  text-align: center;
+}
+
+#homecontent .lab-roster {
+  display: flex;
+  align-items: center;
+  gap: 1.3em;
+  margin-top: 1.2em;
+}
+
+#homecontent .roster-label {
+  flex-shrink: 0;
+  font-size: 1.8em;
+  font-weight: bold;
+  line-height: 1.05;
+  color: #345;
+}
+
+#homecontent ul.lab-members {
+  list-style: none;
+  padding-left: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.4em;
+  margin-top: 0;
+}
+
+#homecontent ul.lab-members li {
+  text-align: center;
+  padding-bottom: 0;
+}
+
+#homecontent ul.lab-members img {
+  width: 7em;
+  height: 7em;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+  margin: 0 auto 0.5em auto;
+}
+
+#homecontent ul.lab-members a {
+  font-weight: bold;
+}
+
+#homecontent ul.lab-members a span {
+  white-space: nowrap;
+}
+
+@media only screen and (max-width: 600px) {
+  #homecontent .lab-roster {
+    flex-direction: column;
+    gap: 0.4em;
+  }
+  #homecontent .roster-label {
+    text-align: center;
+    font-size: 1.5em;
+  }
+  #homecontent ul.lab-members {
+    justify-content: center;
+  }
 }
 
 a {
