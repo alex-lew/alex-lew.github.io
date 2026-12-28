@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+  <!-- Global site tag (gtag.js) - Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=UA-111705087-1"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+
+    gtag('config', 'UA-111705087-1');
+  </script>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Errata and audit notes for Alex Lew's past publications.">
+  <title>Alex Lew | Errata</title>
+  <link rel="stylesheet" type="text/css" href="/styles.css">
+  <link href="https://fonts.googleapis.com/css?family=Nunito:400,700|Source+Code+Pro" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.4/dist/katex.min.css"
+    integrity="sha384-nlzWi9YwcXO4IOKWHnKc+U6Uh754Ql8KWUBUwJPgFpqCR0ChfpE448iLCZAkLg3z" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.4/dist/katex.min.js"
+    integrity="sha384-thazbaCpP+I6tVPDyFZFqjnu9Pqd1h2QBusTc8yYsmRgA5X1x4igiZRq5vt5BxU5"
+    crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/marked@18.4.4/lib/marked.umd.js"
+    integrity="sha384-jNEnTuqSGgoM4cVRjeXME34uTqvv20hwdAqBzDjqmbTZwzOIJeKLFnuBpgC8yIYU"
+    crossorigin="anonymous"></script>
+  <style>
+    #blogcontent {
+      font-size: 1em;
+    }
+
+    #blogcontent h2 {
+      margin-top: 1.8em;
+      font-size: 1.3em;
+      color: #345;
+    }
+
+    #blogcontent h3 {
+      margin-bottom: 0.3em;
+      font-size: 1.05em;
+    }
+
+    #blogcontent h3+p {
+      margin-top: 0;
+    }
+
+    #blogcontent li {
+      line-height: 1.4;
+    }
+
+    #blogcontent pre {
+      overflow-x: auto;
+      background: #ddd;
+      padding: 0.7em;
+    }
+
+    #blogcontent pre.source {
+      white-space: pre-wrap;
+    }
+
+    #blogcontent .katex-display {
+      overflow-x: auto;
+      overflow-y: hidden;
+      padding: 0.2em 0;
+    }
+
+    #blogcontent figure {
+      margin: 1.5em 0;
+      padding: 0.3em 1em;
+      border: solid 1px #aaa;
+      background: #fff;
+      font-size: 0.9em;
+    }
+
+    #blogcontent figure hr {
+      border: none;
+      border-top: solid 1px #aaa;
+    }
+
+    #blogcontent .algorithm {
+      line-height: 1.6;
+      overflow-x: auto;
+      overflow-y: hidden;
+    }
+
+    #blogcontent .algorithm .block .block {
+      margin-left: 0.4em;
+      border-left: solid 1px #aaa;
+      padding-left: 0.8em;
+    }
+
+    #blogcontent .algorithms {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: 1em;
+    }
+
+    #blogcontent .algorithms .algorithm {
+      border-top: solid 1px #aaa;
+      padding: 0.6em 0;
+    }
+
+    @media only screen and (max-width: 600px) {
+      #blogcontent .algorithms {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    #blogcontent figcaption {
+      margin-top: 1em;
+      border-top: solid 1px #aaa;
+    }
+  </style>
+</head>
+
+<body>
+
+  <section id="post">
+    <div id="breadcrumbs"><a href="/index.html">alex lew</a></div>
+    <h1 id="blogtitle">Errata</h1>
+    <div id="blogcontent"><noscript>This page needs JavaScript to display its contents.</noscript></div>
+  </section>
+
+  <!--
+  Write the errata below, in Markdown with LaTeX math.
+    Inline math:    $x^2$ or \(x^2\)       Literal dollar sign: \$
+    Display math:   $$ ... $$ or \[ ... \], starting on its own line
+    Link targets:   "## Paper title {#adev}" can be linked to as errata.html#adev
+    LaTeX blocks:   \begin{align*} ... \end{align*} works without $$ (also gather, equation)
+    Figures:        wrap in <figure> ... </figure>, with a blank line after each tag
+    Pseudocode:     a ```algorithm block, one statement per line, nested by indentation;
+                    put several in <div class="algorithms"> for two columns
+    Macros:         add shorthands to MACROS in the script at the bottom
+  To preview: run "python3 -m http.server" in this folder, then open
+  http://localhost:8000/errata.html
+-->
+  <script type="text/markdown" id="source">
+
+This page collects corrections to my past papers, 
+some proposed by LLM-powered audits initiated at my request.
+(Thanks to P. M. Aronow for [suggesting the practice of LLM audits of past work](https://pmaronow.github.io/llm-audit/index.html).)
+This page is a work in progress.
+
+## $\omega$PAP Spaces: Reasoning Denotationally About Higher-Order, Recursive, Differentiable Probabilistic Programs 
+
+*LICS 2023* · [paper](https://arxiv.org/abs/2302.10636)
+
+**Context:** This paper presents a new semantics for differentiable, probabilistic programs, and uses 
+the semantics to prove a number of results. One such result (Theorem IV.3) is that any probabilistic program that uses 
+PAP ("piecewise-analytic under analytic partition") primitives and returns a vector of real numbers in $\mathbb{R}^n$
+has a density with respect to some 
+*s-Hausdorff* base measure (Definition IV.8): a sum, over dimensions $d \in \{0, \dots, n\}$, 
+of $d$-dimensional Hausdorff measures restricted to countable unions of $d$-dimensional smooth submanifolds
+of $\mathbb{R}^n$.
+A secondary result (Theorem IV.4) states that for every such s-Hausdorff measure $\mu$, there exists a program 
+that is mutually absolutely continuous w.r.t. $\mu$. 
+
+**Issue:** On Nov. 5, 2026, Feras Saad found a counterexample to Theorem IV.4
+(which was also found in a Dec. 26, 2026 LLM audit of the paper): an s-Hausdorff measure that is 
+not mutually absolutely continuous w.r.t. any probabilistic program in the language we study.
+
+**Fix:** ChatGPT Astra proposed a small change to Definition IV.8 that strenghtens Theorem IV.3 
+(which was already correct)
+and makes Theorem IV.4 go through. In particular, we replace "smooth submanifolds of $\mathbb{R}^n$" 
+with "embedded real-analytic submanifolds of $\R^n$".
+
+
+
+## ADEV: Sound Automatic Differentiation of Expected Values of Probabilistic Programs {#adev}
+
+*POPL 2023* · [paper](https://arxiv.org/abs/2212.06386)
+
+**Context:** This paper presents a new approach to differentiating the expected values of probabilistic programs.
+That is, for a probabilistic program $p : \mathbb{R} \to P~\mathbb{R}$, we show how to transform it 
+into a new program $p' : \mathbb{R} \to P~\mathbb{R}$, with the property that 
+$$\mathbb{E}_{x \sim p'(\theta)}[x] = \frac{d}{d\theta}\mathbb{E}_{x \sim p(\theta)}[x].$$
+
+For programs with finite discrete randomness, this property holds unconditionally, but when distributions
+with infinite support are involved, the user must check a *local domination* property. The paper presents 
+a lightweight static analysis that, given a probabilistic program, produces a formal description of the 
+property that the user must check in order to trust ADEV's output. Lemma 5.2 asserts the soundness of 
+this static analysis, and Theorem 5.3 asserts the conditional correctness of ADEV, given that the local 
+domination property is checked.
+
+**Issue:** On December 26, 2026, ChatGPT 6.3 Astra found a gap in the proof of Lemma 5.2:
+the logical relation in Fig. 18 is not preserved by the static analysis as defined in 
+Appendix Fig. 26.
+
+**Correction:** Astra also proposed the following fix, which I have reviewed. It strengthens 
+the logical relation in Figure 18, and also changes the static analysis's behavior on two 
+probabilistic primitives (Appendix Figure 26). (As it happens, I had already made this latter change 
+in my thesis, for other reasons.) 
+With these modifications, Lemma 5.2 and Theorem 5.3 go through unchanged.
+
+The first modification is to replace Fig. 18 with the following:
+
+<figure id="adev-fig-18">
+
+Let $f:\RR\to\eRR$ and $g:\RR\to\deRR\times(S\to\RR\times\RR)$. Write
+\[
+ x\sim f(\theta),\quad (y,\delta y)\sim(\pi_1\circ g)(\theta),\quad
+ h_i(\theta,s)=\pi_i((\pi_2\circ g)(\theta)(s)).
+\]
+In the following definitions we suppress the argument $\theta$, write $\normi h=\av{|h(s)|}$, and require the indicated conditions for all $\theta$. 
+We say that $(f, g) \in \rel_{\eRR}^{\text{shared}}$ if and only if
+\begin{align*}
+ &(\lambda\theta.\lambda s.h_1(\theta,s),\
+ \lambda\theta.\lambda s.(h_1(\theta,s),h_2(\theta,s)))\in\rel_{S\to\RR},\\
+ &\expect[|x|]=\normi{h_1},\qquad
+ \normi{h_1}<\infty\ \Longrightarrow\ \expect[x]=\av{h_1(s)}.
+\end{align*}
+For $(f,g)\in\rel_{\eRR}$, we require that $(f, g) \in \rel_{\eRR}^{\text{shared}}$ and that, in addition,
+\begin{align*}
+ &\expect[|y|]\leq\normi{h_1},\qquad
+ \normi{h_1}<\infty\ \Longrightarrow\ \expect[y]=\av{h_1(s)},\\
+ &\normi{h_1}+\normi{h_2}<\infty\ \Longrightarrow\
+       \expect[|\delta y|]<\infty\ \wedge\ \expect[\delta y]=\av{h_2(s)},\\
+ &\normi{h_1}+\normi{h_2}=0\ \Longrightarrow\ (y,\delta y)=(0,0)\text{ almost surely}.
+\end{align*}
+For $(f,g)\in\ans$, we require that $(f, g) \in \rel_{\eRR}^{\text{shared}}$, and that for every $a,b\in\RR$,
+\begin{align*}
+ &\expect[|ay+b\delta y|]\leq\normi{a h_1+b h_2},\\
+ &\normi{a h_1+b h_2}<\infty\ \Longrightarrow\
+  \expect[ay+b\delta y]=\av{(a h_1(s)+b h_2(s))}.
+\end{align*}
+
+---
+
+We write $\mathcal A\Rightarrow\mathcal B$ for the lifting of relations used for function types in Fig. 6, i.e.,
+\[
+ (f,g)\in\mathcal A\Rightarrow\mathcal B\ \Longleftrightarrow\
+ \forall(j,k)\in\mathcal A.\,(\lambda\theta.f(\theta)(j(\theta)),\lambda\theta.g(\theta)(k(\theta)))\in\mathcal B.
+\]
+Then, writing $\mathsf{bind}(\mu,l)$ for the measure obtained by sampling from $\mu$ and applying the kernel $l$,
+\begin{align*}
+ \rel_{\pmonad\tau}
+ &=\{(f,g)\mid(\lambda\theta.\lambda l.\mathsf{bind}(f(\theta),l),g)
+            \in(\rel_\tau\Rightarrow\ans)\Rightarrow\ans\},\\
+ \rel_S&=\{(f:\RR\to S,g:\RR\to S)\mid f\text{ is constant }\wedge f=g\}.
+\end{align*}
+
+<figcaption>
+
+**Figure 18 (corrected).** Logical relations for estimated reals, probabilistic computations and random seeds.
+
+</figcaption>
+</figure>
+
+The second modification is to Fig. 26. The rules for $\flipenum$ and $\flipreinforce$ are replaced with the following, 
+so that the two outcomes use disjoint regions of the seed space. The other rules are unchanged. 
+
+<figure id="adev-fig-26">
+
+For a translated continuation $d\tilde l:\ad{\tau}\to\ad{\eRR}$, abbreviate $w(dx,s)=(\snd\,(d\tilde l~dx))\,s$.
+
+<div class="algorithms">
+
+```algorithm
+$\snd~\flipenum_\der(dp,d\tilde l)$:
+  $\lambda s.$
+  $(u,v)\gets\splits~s$
+  **if** $0<u<1$ **then**
+    **return** $dp\times_\der w(\True,v)$
+  **if** $1<u<2$ **then**
+    $dq\gets(1,0)-_\der dp$
+    **return** $dq\times_\der w(\False,v)$
+  **return** $(0,0)$
+```
+
+```algorithm
+$\snd~\flipreinforce_\der(dp,d\tilde l)$:
+  $\lambda s.$
+  $(u,v)\gets\splits~s$
+  **if** $0<u<1$ **then**
+    **return** $dp\times_\der w(\True,v)$
+  **if** $1<u<2$ **then**
+    $dq\gets(1,0)-_\der dp$
+    **return** $dq\times_\der w(\False,v)$
+  **return** $(0,0)$
+```
+
+</div>
+
+<figcaption>
+
+**Figure 26 (corrected rules only).** The second component of the built-in derivatives of $\flipenum$ and $\flipreinforce$.
+
+</figcaption>
+</figure>
+
+Finally, in the original paper, we wrote that $\splits$ must be a measurable isomorphism from $\mathbb{R}$ to 
+$\mathbb{R} \times \mathbb{R}$, but omitted the requirement that it be *measure-preserving* (i.e., it should 
+take the Lebesgue measure on $\mathbb{R}$ to the product Lebesgue measure on $\mathbb{R} \times \mathbb{R}$).
+
+</script>
+
+  <script>
+    // LaTeX shorthands available in the text above.
+    const MACROS = {
+      '\\E': '\\mathbb{E}',
+      '\\R': '\\mathbb{R}',
+      // From the ADEV paper:
+      '\\RR': '\\mathbb{R}',
+      '\\eRR': '\\widetilde{\\RR}',
+      '\\deRR': '\\eRR_{\\mathcal{D}}',
+      '\\expect': '\\mathbb{E}',
+      '\\pmonad': 'P\\,',
+      '\\rel': '\\mathscr{R}',
+      '\\ans': '\\rel^{\\mathsf{ans}}_{\\eRR}',
+      '\\normi': '\\|#1\\|_1',
+      '\\av': '\\int_{\\RR} #1\\,ds',
+      '\\der': '{\\mathcal{D}}',
+      '\\ad': '\\mathcal{D}\\{#1\\}',
+      '\\constantcolor': '\\textcolor{0000b3}{\\mathbf{#1}}',
+      '\\True': '\\constantcolor{True}',
+      '\\False': '\\constantcolor{False}',
+      '\\snd': '\\constantcolor{snd}',
+      '\\splits': '\\mathbf{split}',
+      '\\sample': '\\constantcolor{uniform}',
+      '\\flipenum': '\\constantcolor{flip_{\\texttt{ENUM}}}',
+      '\\flipreinforce': '\\constantcolor{flip_{\\texttt{REINFORCE}}}',
+      '\\geometricreinforce': '\\constantcolor{geometric_{\\texttt{REINFORCE}}}',
+      '\\normalreinforce': '\\constantcolor{normal_{\\texttt{REINFORCE}}}',
+      '\\normalreparam': '\\constantcolor{normal_{\\texttt{REPARAM}}}',
+    };
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const source = document.getElementById('source').textContent;
+      const content = document.getElementById('blogcontent');
+
+      // If a library failed to load, show the unrendered text.
+      if (!window.marked || !window.katex) {
+        const pre = document.createElement('pre');
+        pre.className = 'source';
+        pre.textContent = source.trim();
+        content.replaceChildren(pre);
+        return;
+      }
+
+      const renderMath = token => katex.renderToString(token.text, {
+        displayMode: token.display,
+        throwOnError: false, // show invalid LaTeX in red
+        macros: { ...MACROS },
+      });
+
+      // Tokenize math before Markdown sees it, so _ and * in formulas are safe.
+      const blockMath = {
+        name: 'blockMath',
+        level: 'block',
+        start: src => src.match(/(?:^|\n) {0,3}(?:\$\$|\\\[|\\begin\{(?:align|gather|equation)\*?\})/)?.index,
+        tokenizer(src) {
+          const m = /^ {0,3}(?:\$\$([\s\S]+?)\$\$|\\\[([\s\S]+?)\\\])[ \t]*(?:\n|$)/.exec(src);
+          if (m) return { type: 'blockMath', raw: m[0], text: (m[1] ?? m[2]).trim(), display: true };
+          // Bare LaTeX environments, with no $$ around them.
+          const env = /^ {0,3}(\\begin\{((?:align|gather|equation)\*?)\}[\s\S]+?\\end\{\2\})[ \t]*(?:\n|$)/.exec(src);
+          if (env) return { type: 'blockMath', raw: env[0], text: env[1], display: true };
+        },
+        renderer: renderMath,
+      };
+      const inlineMath = {
+        name: 'inlineMath',
+        level: 'inline',
+        start: src => src.match(/\$|\\\(|\\\[/)?.index,
+        tokenizer(src) {
+          let m = /^(?:\$\$([\s\S]+?)\$\$|\\\[([\s\S]+?)\\\])/.exec(src);
+          if (m) return { type: 'inlineMath', raw: m[0], text: (m[1] ?? m[2]).trim(), display: true };
+          // As in Pandoc: no space just inside the $s, and no digit right after,
+          // so "$5 and $10" stays as text.
+          m = /^(?:\$(?![\s$])((?:\\[\s\S]|[^\\$])*?)(?<!\s)\$(?!\d)|\\\(([\s\S]+?)\\\))/.exec(src);
+          if (m) return { type: 'inlineMath', raw: m[0], text: (m[1] ?? m[2]).trim(), display: false };
+        },
+        renderer: renderMath,
+      };
+
+      // Pseudocode: a ```algorithm block with one statement per line, nested by
+      // indentation. Each line can use Markdown and math.
+      const renderAlgorithm = text => {
+        const open = [-1]; // indentation of each enclosing block
+        let html = '';
+        for (const line of text.split('\n')) {
+          if (!line.trim()) continue;
+          const indent = line.search(/\S/);
+          while (indent < open.at(-1)) {
+            open.pop();
+            html += '</div>';
+          }
+          if (indent > open.at(-1)) {
+            open.push(indent);
+            html += '<div class="block">';
+          }
+          html += `<div>${marked.parseInline(line.trim())}</div>`;
+        }
+        return `<div class="algorithm">${html}${'</div>'.repeat(open.length - 1)}</div>`;
+      };
+
+      marked.use({
+        extensions: [blockMath, inlineMath],
+        renderer: {
+          // Returning false falls back to the usual code block.
+          code: ({ text, lang }) => lang === 'algorithm' && renderAlgorithm(text),
+        },
+      });
+      content.innerHTML = marked.parse(source);
+
+      // Turn a trailing {#id} on a heading into its link target.
+      for (const h of content.querySelectorAll('h2, h3, h4')) {
+        const last = h.lastChild;
+        const m = last?.nodeType === Node.TEXT_NODE && /\s*\{#([\w-]+)\}\s*$/.exec(last.data);
+        if (m) {
+          h.id = m[1];
+          last.data = last.data.slice(0, m.index);
+        }
+      }
+
+      // The targets didn't exist when the browser first looked for the #fragment.
+      if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+    });
+  </script>
+</body>
+
+</html>
